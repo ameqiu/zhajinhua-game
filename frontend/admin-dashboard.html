@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花 Pro 2.0 - 管理后台</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <!-- 侧边栏 -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🎴</span>
+                    <div class="logo-text">
+                        <h2>炸金花 Pro</h2>
+                        <p>管理后台</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">概览</span>
+                    <a href="#" class="nav-item active" data-panel="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">数据仪表盘</span>
+                        <span class="nav-badge" id="nav-badge-dashboard"></span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">资金管理</span>
+                    <a href="#" class="nav-item" data-panel="recharge">
+                        <span class="nav-icon">💰</span>
+                        <span class="nav-text">充值审核</span>
+                        <span class="nav-badge" id="nav-badge-recharge">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-panel="withdraw">
+                        <span class="nav-icon">💸</span>
+                        <span class="nav-text">提现审核</span>
+                        <span class="nav-badge" id="nav-badge-withdraw">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-panel="address">
+                        <span class="nav-icon">💳</span>
+                        <span class="nav-text">收款地址</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">用户管理</span>
+                    <a href="#" class="nav-item" data-panel="users">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">用户列表</span>
+                    </a>
+                    <a href="#" class="nav-item" data-panel="online">
+                        <span class="nav-icon">🟢</span>
+                        <span class="nav-text">在线玩家</span>
+                        <span class="nav-badge" id="nav-badge-online">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">游戏管理</span>
+                    <a href="#" class="nav-item" data-panel="rooms">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">房间管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-panel="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">系统设置</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <span class="admin-avatar">👤</span>
+                    <div class="admin-details">
+                        <span id="admin-name">管理员</span>
+                        <span class="admin-role">超级管理员</span>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-logout">
+                    <span>🚪</span> 退出登录
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="admin-main">
+            <!-- 顶部栏 -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1 id="page-title">📊 数据仪表盘</h1>
+                    <span class="page-desc" id="page-desc">实时数据监控中心</span>
+                </div>
+                <div class="header-right">
+                    <div class="quick-stats">
+                        <span class="quick-stat">
+                            <span class="dot online"></span>
+                            <span id="online-count">0</span> 在线
+                        </span>
+                        <span class="quick-stat">
+                            <span class="dot pending"></span>
+                            <span id="pending-total">0</span> 待审
+                        </span>
+                    </div>
+                    <span class="ws-status connected" id="ws-status">● 已连接</span>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- 仪表盘面板 -->
+                <div id="panel-dashboard" class="admin-panel active">
+                    <!-- 核心指标卡片 -->
+                    <div class="metrics-grid">
+                        <div class="metric-card primary">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-info">
+                                <span class="metric-label">总充值金额</span>
+                                <span class="metric-value" id="stat-total-recharge">¥0.00</span>
+                                <span class="metric-change up">↑ 12.5% 较上月</span>
+                            </div>
+                        </div>
+                        <div class="metric-card danger">
+                            <div class="metric-icon">💸</div>
+                            <div class="metric-info">
+                                <span class="metric-label">总提现金额</span>
+                                <span class="metric-value" id="stat-total-withdraw">¥0.00</span>
+                                <span class="metric-change down">↓ 5.2% 较上月</span>
+                            </div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-icon">📈</div>
+                            <div class="metric-info">
+                                <span class="metric-label">净流入</span>
+                                <span class="metric-value" id="stat-net-flow">¥0.00</span>
+                                <span class="metric-change up">健康盈利</span>
+                            </div>
+                        </div>
+                        <div class="metric-card warning" style="cursor:pointer" onclick="switchPanel('recharge')" title="点击查看待审核订单">
+                            <div class="metric-icon">⏳</div>
+                            <div class="metric-info">
+                                <span class="metric-label">待审核订单</span>
+                                <span class="metric-value" id="stat-pending-count">0</span>
+                                <span class="metric-change">点击处理</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快捷操作 -->
+                    <div class="quick-actions">
+                        <h3>⚡ 快捷操作</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="switchPanel('recharge')">
+                                <span class="action-icon">✅</span>
+                                <span>审核充值</span>
+                            </button>
+                            <button class="action-btn" onclick="switchPanel('withdraw')">
+                                <span class="action-icon">💵</span>
+                                <span>审核提现</span>
+                            </button>
+                            <button class="action-btn" onclick="switchPanel('users')">
+                                <span class="action-icon">🔍</span>
+                                <span>查找用户</span>
+                            </button>
+                            <button class="action-btn" onclick="refreshData()">
+                                <span class="action-icon">🔄</span>
+                                <span>刷新数据</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 时间维度统计 -->
+                    <div class="time-stats-section">
+                        <h3>📅 时间维度统计</h3>
+                        <div class="time-stats-grid">
+                            <div class="time-card">
+                                <div class="time-header">
+                                    <span class="time-icon">☀️</span>
+                                    <span>今日</span>
+                                </div>
+                                <div class="time-body">
+                                    <div class="time-item">
+                                        <span class="time-label">充值</span>
+                                        <span class="time-value recharge" id="today-recharge">¥0</span>
+                                    </div>
+                                    <div class="time-item">
+                                        <span class="time-label">提现</span>
+                                        <span class="time-value withdraw" id="today-withdraw">¥0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="time-card">
+                                <div class="time-header">
+                                    <span class="time-icon">📅</span>
+                                    <span>本周</span>
+                                </div>
+                                <div class="time-body">
+                                    <div class="time-item">
+                                        <span class="time-label">充值</span>
+                                        <span class="time-value recharge" id="week-recharge">¥0</span>
+                                    </div>
+                                    <div class="time-item">
+                                        <span class="time-label">提现</span>
+                                        <span class="time-value withdraw" id="week-withdraw">¥0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="time-card">
+                                <div class="time-header">
+                                    <span class="time-icon">🗓️</span>
+                                    <span>本月</span>
+                                </div>
+                                <div class="time-body">
+                                    <div class="time-item">
+                                        <span class="time-label">充值</span>
+                                        <span class="time-value recharge" id="month-recharge">¥0</span>
+                                    </div>
+                                    <div class="time-item">
+                                        <span class="time-label">提现</span>
+                                        <span class="time-value withdraw" id="month-withdraw">¥0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 充值审核面板 -->
+                <div id="panel-recharge" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>💰 充值审核</h2>
+                            <p>审核玩家充值订单，确认到账后发放筹码</p>
+                        </div>
+                        <div class="panel-filters">
+                            <select id="recharge-filter" class="filter-select">
+                                <option value="">全部状态</option>
+                                <option value="0">⏳ 待支付</option>
+                                <option value="1">✅ 已支付</option>
+                                <option value="2">🎉 已完成</option>
+                                <option value="3">❌ 已取消</option>
+                            </select>
+                            <button class="btn-refresh" onclick="loadPanelData('recharge')">🔄 刷新</button>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>订单号</th>
+                                        <th>用户信息</th>
+                                        <th>充值金额</th>
+                                        <th>到账筹码</th>
+                                        <th>状态</th>
+                                        <th>提交时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recharge-tbody">
+                                    <tr><td colspan="7" class="empty-text">📭 暂无充值订单</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 提现审核面板 -->
+                <div id="panel-withdraw" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>💸 提现审核</h2>
+                            <p>审核玩家提现申请，确认后转账 USDT</p>
+                        </div>
+                        <div class="panel-filters">
+                            <select id="withdraw-filter" class="filter-select">
+                                <option value="">全部状态</option>
+                                <option value="0">⏳ 待审核</option>
+                                <option value="1">✅ 已通过</option>
+                                <option value="2">❌ 已拒绝</option>
+                            </select>
+                            <button class="btn-refresh" onclick="loadPanelData('withdraw')">🔄 刷新</button>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>订单号</th>
+                                        <th>用户信息</th>
+                                        <th>提现金额</th>
+                                        <th>提现地址</th>
+                                        <th>状态</th>
+                                        <th>申请时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="withdraw-tbody">
+                                    <tr><td colspan="7" class="empty-text">📭 暂无提现订单</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 收款地址面板 -->
+                <div id="panel-address" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>💳 收款地址配置</h2>
+                            <p>设置 USDT-TRC20 收款地址，玩家充值时将向此地址转账</p>
+                        </div>
+                    </div>
+                    <div class="address-config">
+                        <div class="current-address-card">
+                            <div class="address-label">
+                                <span class="label-icon">🔑</span>
+                                <span>当前收款地址</span>
+                            </div>
+                            <div class="address-value" id="current-address">
+                                <span class="address-placeholder">⏳ 加载中...</span>
+                            </div>
+                            <div class="address-info">
+                                <span class="info-tag">🔗 TRC20 网络</span>
+                                <span class="info-tag">💎 USDT 代币</span>
+                            </div>
+                        </div>
+                        <div class="address-update">
+                            <h4>📝 更新收款地址</h4>
+                            <div class="input-group">
+                                <input type="text" id="new-address" placeholder="请输入新的 TRC20 收款地址（以 T 开头）">
+                                <button id="btn-save-address" class="btn-primary">
+                                    <span>💾</span> 保存地址
+                                </button>
+                            </div>
+                            <p class="input-hint">⚠️ 请确保地址正确，错误的地址将导致资金丢失！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 用户列表面板 -->
+                <div id="panel-users" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>👥 用户管理</h2>
+                            <p>查看和管理所有注册用户，可调整筹码、封禁账号</p>
+                        </div>
+                        <div class="panel-filters">
+                            <input type="text" id="user-search" class="search-input" placeholder="搜索用户名/昵称/ID...">
+                            <button class="btn-search" onclick="searchUsers()">🔍 搜索</button>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>用户名</th>
+                                        <th>昵称</th>
+                                        <th>筹码余额</th>
+                                        <th>注册时间</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody">
+                                    <tr><td colspan="7" class="empty-text">📭 暂无用户</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="users-pagination" class="pagination"></div>
+                    </div>
+                </div>
+
+                <!-- 在线玩家面板 -->
+                <div id="panel-online" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>🟢 在线玩家</h2>
+                            <p>实时监控当前在线玩家状态</p>
+                        </div>
+                        <div class="panel-filters">
+                            <button class="btn-refresh" onclick="loadPanelData('online')">🔄 刷新</button>
+                        </div>
+                    </div>
+                    <div class="online-stats">
+                        <div class="online-stat-card">
+                            <span class="stat-num" id="online-total">0</span>
+                            <span class="stat-label">在线总数</span>
+                        </div>
+                        <div class="online-stat-card">
+                            <span class="stat-num" id="online-inroom">0</span>
+                            <span class="stat-label">房间内</span>
+                        </div>
+                        <div class="online-stat-card">
+                            <span class="stat-num" id="online-idle">0</span>
+                            <span class="stat-label">大厅 idle</span>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>用户</th>
+                                        <th>当前位置</th>
+                                        <th>状态</th>
+                                        <th>在线时长</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="online-tbody">
+                                    <tr><td colspan="4" class="empty-text">📭 暂无在线玩家</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 房间管理面板 -->
+                <div id="panel-rooms" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>🏠 房间管理</h2>
+                            <p>查看和管理所有游戏房间</p>
+                        </div>
+                        <div class="panel-filters">
+                            <button class="btn-refresh" onclick="loadPanelData('rooms')">🔄 刷新</button>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>房间ID</th>
+                                        <th>房间名称</th>
+                                        <th>类型</th>
+                                        <th>玩家数</th>
+                                        <th>状态</th>
+                                        <th>底注</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rooms-tbody">
+                                    <tr><td colspan="7" class="empty-text">📭 暂无房间</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统设置面板 -->
+                <div id="panel-settings" class="admin-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <h2>⚙️ 系统设置</h2>
+                            <p>配置游戏参数和系统选项</p>
+                        </div>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h4>💰 充值设置</h4>
+                            <div class="setting-item">
+                                <label>最小充值金额 (USDT)</label>
+                                <input type="number" id="setting-min-recharge" value="10">
+                            </div>
+                            <div class="setting-item">
+                                <label>最大充值金额 (USDT)</label>
+                                <input type="number" id="setting-max-recharge" value="10000">
+                            </div>
+                            <div class="setting-item">
+                                <label>USDT 兑换筹码比例</label>
+                                <input type="number" id="setting-chip-rate" value="100">
+                            </div>
+                        </div>
+                        <div class="setting-card">
+                            <h4>🎮 游戏设置</h4>
+                            <div class="setting-item">
+                                <label>玩家决策超时 (秒)</label>
+                                <input type="number" id="setting-turn-timeout" value="60">
+                            </div>
+                            <div class="setting-item">
+                                <label>每局最大充值次数</label>
+                                <input type="number" id="setting-max-recharge-per-round" value="2">
+                            </div>
+                        </div>
+                        <div class="setting-card">
+                            <h4>🔒 安全设置</h4>
+                            <div class="setting-item">
+                                <label>提现审核开关</label>
+                                <select id="setting-withdraw-audit">
+                                    <option value="1">✅ 需要审核</option>
+                                    <option value="0">❌ 免审核</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="saveSettings()">
+                            <span>💾</span> 保存设置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 筹码调整弹窗 -->
+    <div id="chips-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎯 调整用户筹码</h3>
+                <button class="modal-close" onclick="closeChipsModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-preview">
+                    <span class="user-avatar">👤</span>
+                    <div class="user-info">
+                        <span class="user-name" id="modal-username">-</span>
+                        <span class="user-id" id="modal-user-id">ID: -</span>
+                    </div>
+                </div>
+                <div class="current-balance">
+                    <span class="balance-label">当前筹码</span>
+                    <span class="balance-value" id="modal-current-chips">0</span>
+                </div>
+                <div class="modal-form">
+                    <label>调整数量（正数增加，负数减少）</label>
+                    <div class="input-with-actions">
+                        <input type="number" id="modal-chips-amount" placeholder="例如: 1000 或 -500">
+                        <div class="quick-amounts">
+                            <button onclick="setChipsAmount(1000)">+1K</button>
+                            <button onclick="setChipsAmount(5000)">+5K</button>
+                            <button onclick="setChipsAmount(10000)">+10K</button>
+                            <button onclick="setChipsAmount(-1000)">-1K</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-confirm-chips" class="btn-primary">💾 确认调整</button>
+                <button id="btn-cancel-chips" class="btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单详情弹窗 -->
+    <div id="order-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>📋 订单详情</h3>
+                <button class="modal-close" onclick="closeOrderModal()">✕</button>
+            </div>
+            <div class="modal-body" id="order-modal-body">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+    (function() {
+        if (!localStorage.getItem('isAdmin')) {
+            window.location.href = 'admin.html';
+            return;
+        }
+        const adminUser = localStorage.getItem('adminUser') || '管理员';
+        const nameEl = document.getElementById('admin-name');
+        if (nameEl) nameEl.textContent = adminUser;
+    })();
+    </script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

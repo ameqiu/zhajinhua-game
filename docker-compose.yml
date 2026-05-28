@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # 炸金花游戏服务器
+  zhajinhua:
+    build: .
+    container_name: zhajinhua-server
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_HOST=mysql
+      - DB_USER=root
+      - DB_PASSWORD=${DB_PASSWORD:-zhajinhua123}
+      - DB_NAME=zhajinhua
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-in-production}
+      - TRONGRID_API_KEY=${TRONGRID_API_KEY:-}
+      - USDT_TRC20_ADDRESS=${USDT_TRC20_ADDRESS:-}
+      - CHIP_RATE=${CHIP_RATE:-1000}
+      - MIN_RECHARGE=${MIN_RECHARGE:-10}
+      - MAX_RECHARGE=${MAX_RECHARGE:-10000}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - DB_CONNECTION_LIMIT=${DB_CONNECTION_LIMIT:-50}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - zhajinhua-network
+
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: zhajinhua-mysql
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD:-zhajinhua123}
+      - MYSQL_DATABASE=zhajinhua
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - zhajinhua-network
+
+  # TRC20 区块链监听服务
+  trc20-monitor:
+    build: .
+    container_name: zhajinhua-monitor
+    restart: unless-stopped
+    command: node scripts/trc20-monitor.js
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=mysql
+      - DB_USER=root
+      - DB_PASSWORD=${DB_PASSWORD:-zhajinhua123}
+      - DB_NAME=zhajinhua
+      - TRONGRID_API_KEY=${TRONGRID_API_KEY:-}
+    depends_on:
+      - mysql
+      - zhajinhua
+    networks:
+      - zhajinhua-network
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  zhajinhua-network:
+    driver: bridge

@@ -1,0 +1,415 @@
+/* ==========================================
+   炸金花游戏 - 视觉引导增强样式
+   ========================================== */
+
+/* ========== 1. 自己座位高亮 ========== */
+.my-seat {
+    z-index: 20 !important;
+}
+
+.my-seat .seat-bg {
+    border: 4px solid #ffd700 !important;
+    box-shadow: 
+        0 0 30px rgba(255, 215, 0, 0.8),
+        0 0 60px rgba(255, 215, 0, 0.5),
+        inset 0 0 20px rgba(255, 215, 0, 0.3) !important;
+    animation: mySeatGlow 2s ease-in-out infinite !important;
+}
+
+@keyframes mySeatGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 0 60px rgba(255, 215, 0, 0.5),
+            inset 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 40px rgba(255, 215, 0, 1),
+            0 0 80px rgba(255, 215, 0, 0.7),
+            inset 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.my-seat .player-avatar {
+    border: 4px solid #ffd700 !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6) !important;
+}
+
+.my-seat::before {
+    content: '你';
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #000;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+    animation: youLabelPulse 2s ease-in-out infinite;
+}
+
+@keyframes youLabelPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+}
+
+.my-seat .player-name {
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.my-seat .player-chips {
+    font-size: 16px !important;
+    font-weight: 700;
+    color: #ffd700 !important;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    animation: chipsGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes chipsGlow {
+    0%, 100% { text-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+    50% { text-shadow: 0 0 25px rgba(255, 215, 0, 1); }
+}
+
+/* ========== 2. 当前回合提示增强 ========== */
+.seat.current-turn .seat-bg {
+    border: 5px solid #00d4ff !important;
+    box-shadow: 
+        0 0 40px rgba(0, 212, 255, 0.9),
+        0 0 80px rgba(0, 212, 255, 0.6) !important;
+    animation: turnPulseEnhanced 0.8s ease-in-out infinite !important;
+}
+
+@keyframes turnPulseEnhanced {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 0 40px rgba(0, 212, 255, 0.9),
+            0 0 80px rgba(0, 212, 255, 0.6);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 
+            0 0 60px rgba(0, 212, 255, 1),
+            0 0 100px rgba(0, 212, 255, 0.8);
+    }
+}
+
+.seat.current-turn .player-name {
+    color: #00d4ff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    animation: nameFlash 0.8s ease-in-out infinite;
+}
+
+@keyframes nameFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 轮到你了提示动画 */
+.turn-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.95), rgba(0, 180, 220, 0.95));
+    color: #fff;
+    padding: 20px 50px;
+    border-radius: 50px;
+    font-size: 24px;
+    font-weight: 700;
+    z-index: 10000;
+    box-shadow: 
+        0 0 50px rgba(0, 212, 255, 0.8),
+        0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: turnAlertPop 0.5s ease-out, turnAlertPulse 1s ease-in-out infinite 0.5s;
+    border: 3px solid #fff;
+}
+
+.turn-alert::before {
+    content: '🎯 ';
+}
+
+@keyframes turnAlertPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes turnAlertPulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 50px rgba(0, 212, 255, 0.8),
+            0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 80px rgba(0, 212, 255, 1),
+            0 10px 50px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* ========== 3. 个人信息状态栏（已禁用） ========== */
+.player-status-bar {
+    display: none !important;
+}
+
+.status-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.status-bar-label {
+    color: #888;
+    font-size: 12px;
+}
+
+.status-bar-value {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.status-bar-value.chips {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.status-bar-value.status {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.status-bar-value.status.playing {
+    background: #00ff88;
+    color: #000;
+}
+
+.status-bar-value.status.waiting {
+    background: #888;
+    color: #fff;
+}
+
+.status-bar-value.looked {
+    background: #00d4ff;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+.status-bar-value.not-looked {
+    background: #ff6b6b;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+/* ========== 4. 回合指示器增强 ========== */
+.turn-indicator {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+    border: 2px solid #ffd700;
+    border-radius: 30px;
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.turn-indicator .turn-text {
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.turn-indicator .round-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+.turn-indicator .current-player {
+    color: #00d4ff;
+    font-size: 12px;
+    padding: 4px 12px;
+    background: rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    border: 1px solid #00d4ff;
+}
+
+/* 回合进度条 */
+.round-progress-container {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.round-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #00d4ff);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* ========== 5. 手牌状态显示增强（已禁用） ========== */
+.hand-status-indicator {
+    display: none !important;
+}
+
+/* 手牌区域视觉区分 */
+.my-cards-fixed::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    right: -20px;
+    bottom: -10px;
+    background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    border-radius: 20px;
+    z-index: -1;
+}
+
+/* 已看牌的卡片效果 */
+.my-cards-fixed .card {
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.my-cards-fixed .card.revealed {
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+/* ========== 6. 筹码显示增强 ========== */
+.player-chips {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.my-seat .player-chips {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 筹码变化动画增强 */
+.chips-change-indicator {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ========== 7. 游戏状态徽章增强 ========== */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.status-badge.ready {
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: #000;
+    border: 1px solid #00ff88;
+}
+
+.status-badge.looked {
+    background: linear-gradient(135deg, #00d4ff, #00a8cc);
+    color: #000;
+    border: 1px solid #00d4ff;
+    animation: lookedBadgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes lookedBadgePulse {
+    0%, 100% { box-shadow: 0 2px 8px rgba(0, 212, 255, 0.3); }
+    50% { box-shadow: 0 2px 15px rgba(0, 212, 255, 0.6); }
+}
+
+.status-badge.folded {
+    background: linear-gradient(135deg, #666, #444);
+    color: #fff;
+    border: 1px solid #888;
+}
+
+.status-badge.allin {
+    background: linear-gradient(135deg, #ff3366, #cc2952);
+    color: #fff;
+    border: 1px solid #ff3366;
+    animation: allinBadgePulse 0.8s ease-in-out infinite;
+}
+
+@keyframes allinBadgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ========== 8. 响应式优化 ========== */
+@media (max-width: 768px) {
+    .player-status-bar {
+        height: 40px;
+        padding: 0 15px;
+    }
+    
+    .status-bar-item {
+        font-size: 12px;
+    }
+    
+    .status-bar-value {
+        font-size: 14px;
+    }
+    
+    .turn-alert {
+        font-size: 18px;
+        padding: 15px 30px;
+    }
+    
+    .my-seat::before {
+        font-size: 12px;
+        padding: 4px 12px;
+        top: -30px;
+    }
+    
+    .turn-indicator {
+        padding: 8px 20px;
+    }
+    
+    .turn-indicator .round-number {
+        font-size: 20px;
+    }
+    
+    .round-progress-container {
+        width: 200px;
+    }
+}

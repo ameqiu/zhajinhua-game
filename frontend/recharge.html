@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花 Pro 2.0 - USDT充值</title>
+    <script>
+        (function() {
+            var token = localStorage.getItem('token');
+            var userId = localStorage.getItem('userId');
+            var playerId = localStorage.getItem('playerId');
+            if (!token || !userId || !playerId) {
+                localStorage.clear();
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/recharge.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="recharge-page">
+    <div class="recharge-container">
+        <!-- 头部 -->
+        <header class="recharge-header">
+            <a href="index.html" class="btn-back">← 返回游戏</a>
+            <h1>💎 USDT充值</h1>
+            <div class="user-chips">
+                <span>当前筹码:</span>
+                <strong id="current-chips">0</strong>
+            </div>
+        </header>
+        
+        <!-- 充值区域 -->
+        <div class="recharge-main">
+            <!-- 创建订单 -->
+            <div id="create-order-section" class="recharge-section">
+                <h2>创建充值订单</h2>
+                <div class="rate-info">
+                    <p>💱 兑换比例: <strong>1 USDT = 1000 筹码</strong></p>
+                </div>
+                
+                <div class="amount-input">
+                    <label>充值金额 (USDT)</label>
+                    <div class="input-group">
+                        <input type="number" id="recharge-amount" placeholder="请输入金额" min="10" step="1">
+                        <span class="unit">USDT</span>
+                    </div>
+                    <p class="hint">最小充值 10 USDT，最大 10000 USDT</p>
+                </div>
+                
+                <div class="quick-amounts">
+                    <button class="quick-btn" data-amount="50">50 USDT</button>
+                    <button class="quick-btn" data-amount="100">100 USDT</button>
+                    <button class="quick-btn" data-amount="500">500 USDT</button>
+                    <button class="quick-btn" data-amount="1000">1000 USDT</button>
+                </div>
+                
+                <div class="expected-chips">
+                    <p>预计到账: <strong id="expected-chips">0</strong> 筹码</p>
+                </div>
+                
+                <button id="btn-create-order" class="btn-create">创建充值订单</button>
+            </div>
+            
+            <!-- 支付信息 -->
+            <div id="payment-section" class="recharge-section hidden">
+                <h2>📝 订单信息</h2>
+                <div class="order-info">
+                    <div class="info-row">
+                        <span>订单号:</span>
+                        <strong id="order-no">-</strong>
+                        <button class="btn-copy" data-target="order-no">复制</button>
+                    </div>
+                    <div class="info-row">
+                        <span>充值金额:</span>
+                        <strong id="order-amount">-</strong> USDT
+                    </div>
+                    <div class="info-row">
+                        <span>预计到账:</span>
+                        <strong id="order-chips">-</strong> 筹码
+                    </div>
+                    <div class="info-row countdown">
+                        <span>剩余时间:</span>
+                        <strong id="order-countdown">30:00</strong>
+                    </div>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>🔹 USDT-TRC20 转账</h3>
+                    <div class="qr-section">
+                        <div id="qr-code" class="qr-placeholder">
+                            <p>收款地址二维码</p>
+                        </div>
+                        <div class="address-section">
+                            <label>收款地址 (点击复制)</label>
+                            <div class="address-box">
+                                <code id="wallet-address">-</code>
+                                <button class="btn-copy" data-target="wallet-address">复制</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-steps">
+                        <h4>充值步骤:</h4>
+                        <ol>
+                            <li>打开您的USDT钱包 (TRC20网络)</li>
+                            <li>转账 <strong id="step-amount">-</strong> USDT 到上方地址</li>
+                            <li>等待区块链网络确认 (约1-3分钟)</li>
+                            <li>筹码将自动到账</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="order-actions">
+                    <button id="btn-cancel-order" class="btn-cancel">取消订单</button>
+                    <button id="btn-check-status" class="btn-check">刷新状态</button>
+                    <button id="btn-confirm-transfer" class="btn-confirm-transfer">我已转账</button>
+                </div>
+            </div>
+            
+            <!-- 充值记录 -->
+            <div class="recharge-section">
+                <h2>📋 充值记录</h2>
+                <div id="recharge-list" class="recharge-list">
+                    <p class="empty">暂无充值记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast提示 -->
+    <div id="toast" class="toast hidden"></div>
+    
+    <script src="js/recharge.js"></script>
+</body>
+</html>

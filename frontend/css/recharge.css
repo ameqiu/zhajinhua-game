@@ -1,0 +1,536 @@
+/* 充值页面样式 */
+
+.recharge-page {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+.recharge-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部 */
+.recharge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.btn-back {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.btn-back:hover {
+    color: var(--accent-gold);
+}
+
+.recharge-header h1 {
+    font-size: 24px;
+    color: var(--accent-gold);
+}
+
+.user-chips {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.user-chips span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.user-chips strong {
+    color: var(--accent-gold);
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+/* 主内容区 */
+.recharge-main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.recharge-section {
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.recharge-section h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+/* 兑换比例 */
+.rate-info {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.rate-info p {
+    color: var(--accent-cyan);
+    font-size: 16px;
+}
+
+/* 金额输入 */
+.amount-input {
+    margin-bottom: 20px;
+}
+
+.amount-input label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 18px;
+    outline: none;
+}
+
+.input-group .unit {
+    padding: 0 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hint {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* 快捷金额 */
+.quick-amounts {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.quick-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quick-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+.quick-btn.active {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+/* 预计到账 */
+.expected-chips {
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.expected-chips p {
+    color: var(--text-secondary);
+}
+
+.expected-chips strong {
+    color: var(--accent-gold);
+    font-size: 24px;
+}
+
+/* 创建订单按钮 */
+.btn-create {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-create:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* 支付信息 */
+.order-info {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span {
+    color: var(--text-secondary);
+    width: 100px;
+    font-size: 14px;
+}
+
+.info-row strong {
+    flex: 1;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.info-row.countdown strong {
+    color: var(--accent-red);
+}
+
+.btn-copy {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-copy:hover {
+    background: rgba(255, 215, 0, 0.2);
+    color: var(--accent-gold);
+}
+
+/* 支付方式 */
+.payment-method {
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.payment-method h3 {
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.qr-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.qr-placeholder {
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+.address-section {
+    text-align: left;
+}
+
+.address-section label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.address-box {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.address-box code {
+    flex: 1;
+    color: var(--accent-cyan);
+    font-size: 13px;
+    word-break: break-all;
+}
+
+/* 充值步骤 */
+.payment-steps {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.payment-steps h4 {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.payment-steps ol {
+    padding-left: 20px;
+}
+
+.payment-steps li {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.payment-steps strong {
+    color: var(--accent-gold);
+}
+
+/* 订单操作 */
+.order-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 14px;
+    background: rgba(255, 107, 107, 0.2);
+    border: 1px solid rgba(255, 107, 107, 0.5);
+    border-radius: 8px;
+    color: #ff6b6b;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 107, 107, 0.3);
+}
+
+.btn-check {
+    flex: 1;
+    padding: 14px;
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    border-radius: 8px;
+    color: var(--accent-cyan);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-check:hover {
+    background: rgba(0, 212, 255, 0.3);
+}
+
+/* 我已转账按钮 */
+.btn-confirm-transfer {
+    flex: 1;
+    padding: 14px;
+    background: rgba(0, 255, 136, 0.2);
+    border: 1px solid rgba(0, 255, 136, 0.5);
+    border-radius: 8px;
+    color: #00ff88;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.btn-confirm-transfer:hover {
+    background: rgba(0, 255, 136, 0.3);
+}
+
+/* 充值记录 */
+.recharge-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.recharge-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.recharge-item:last-child {
+    margin-bottom: 0;
+}
+
+.recharge-info {
+    flex: 1;
+}
+
+.recharge-amount {
+    color: var(--accent-gold);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.recharge-time {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.recharge-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.recharge-status.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.recharge-status.paid {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--accent-cyan);
+}
+
+.recharge-status.completed {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--accent-green);
+}
+
+.recharge-status.cancelled {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+}
+
+.empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px;
+}
+
+/* Toast提示 */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    z-index: 9999;
+    animation: slideDown 0.3s ease;
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: #000;
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #ff3366, #cc2952);
+    color: #fff;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .recharge-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .quick-amounts {
+        justify-content: center;
+    }
+    
+    .order-actions {
+        flex-direction: column;
+    }
+}
+
+.fee-notice {
+    color: #f0ad4e;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(240, 173, 78, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid #f0ad4e;
+}
+
+.fee-detail {
+    color: #f0ad4e;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.fee-info {
+    line-height: 1.6;
+}

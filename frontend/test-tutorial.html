@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新手引导功能测试</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tutorial.css">
+    <style>
+        body {
+            padding: 20px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .test-section h2 {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        .test-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .test-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        .test-log {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .log-success { color: var(--accent-green); }
+        .log-error { color: var(--accent-red); }
+        .log-info { color: var(--accent-cyan); }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; color: var(--accent-gold); margin-bottom: 30px;">
+            🎯 新手引导功能测试
+        </h1>
+        
+        <div class="test-section">
+            <h2>1. 教程系统测试</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testTutorial()">启动教程</button>
+                <button class="test-btn" onclick="resetTutorial()">重置教程状态</button>
+                <button class="test-btn" onclick="checkTutorialStatus()">检查教程状态</button>
+            </div>
+            <div id="tutorial-log" class="test-log"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. 规则弹窗测试</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testRules()">打开规则弹窗</button>
+                <button class="test-btn" onclick="testHandTypes()">测试牌型内容</button>
+            </div>
+            <div id="rules-log" class="test-log"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. 牌型对照表测试</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testHandReference()">显示牌型对照表</button>
+            </div>
+            <div id="reference-log" class="test-log"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. 按钮提示测试</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testButtonTooltips()">初始化按钮提示</button>
+            </div>
+            <div style="margin-top: 15px;">
+                <button id="test-btn-look" data-tooltip="👁️ 看牌：查看手牌，看牌后下注翻倍">👁️ 看牌</button>
+                <button id="test-btn-call" data-tooltip="💵 跟注：跟随当前下注额">💵 跟注</button>
+                <button id="test-btn-raise" data-tooltip="📈 加注：提高下注倍数（2/5/10/20倍）">📈 加注</button>
+            </div>
+            <div id="tooltip-log" class="test-log" style="margin-top: 15px;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. 综合测试</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="runAllTests()">运行所有测试</button>
+                <button class="test-btn" onclick="clearAllLogs()">清空所有日志</button>
+            </div>
+            <div id="all-log" class="test-log"></div>
+        </div>
+    </div>
+    
+    <script src="js/tutorial.js"></script>
+    <script>
+        function addLog(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function testTutorial() {
+            try {
+                TutorialSystem.startTutorial();
+                addLog('tutorial-log', '教程启动成功', 'success');
+            } catch (error) {
+                addLog('tutorial-log', `教程启动失败: ${error.message}`, 'error');
+            }
+        }
+        
+        function resetTutorial() {
+            localStorage.removeItem('hasSeenTutorial');
+            addLog('tutorial-log', '教程状态已重置，刷新页面将重新显示教程', 'success');
+        }
+        
+        function checkTutorialStatus() {
+            const hasSeen = localStorage.getItem('hasSeenTutorial');
+            const status = hasSeen ? '已完成' : '未完成';
+            addLog('tutorial-log', `教程状态: ${status}`, 'info');
+            addLog('tutorial-log', `TutorialSystem 对象存在: ${!!TutorialSystem}`, 'info');
+        }
+        
+        function testRules() {
+            try {
+                TutorialSystem.showRules();
+                addLog('rules-log', '规则弹窗已打开', 'success');
+            } catch (error) {
+                addLog('rules-log', `打开失败: ${error.message}`, 'error');
+            }
+        }
+        
+        function testHandTypes() {
+            const content = TutorialSystem.getHandTypesContent();
+            if (content && content.includes('豹子')) {
+                addLog('rules-log', '牌型内容生成成功', 'success');
+                addLog('rules-log', `内容长度: ${content.length} 字符`, 'info');
+            } else {
+                addLog('rules-log', '牌型内容生成失败', 'error');
+            }
+        }
+        
+        function testHandReference() {
+            try {
+                TutorialSystem.showHandReference();
+                addLog('reference-log', '牌型对照表已显示', 'success');
+            } catch (error) {
+                addLog('reference-log', `显示失败: ${error.message}`, 'error');
+            }
+        }
+        
+        function testButtonTooltips() {
+            try {
+                TutorialSystem.addButtonTooltips();
+                addLog('tooltip-log', '按钮提示已初始化，请将鼠标悬停在上方按钮上', 'success');
+            } catch (error) {
+                addLog('tooltip-log', `初始化失败: ${error.message}`, 'error');
+            }
+        }
+        
+        function runAllTests() {
+            addLog('all-log', '开始运行所有测试...', 'info');
+            
+            const tests = [
+                { name: 'TutorialSystem 对象', test: () => !!TutorialSystem },
+                { name: '教程步骤', test: () => TutorialSystem.tutorialSteps && TutorialSystem.tutorialSteps.length === 7 },
+                { name: 'getHandTypesContent', test: () => typeof TutorialSystem.getHandTypesContent === 'function' },
+                { name: 'getOperationsContent', test: () => typeof TutorialSystem.getOperationsContent === 'function' },
+                { name: 'getRulesContent', test: () => typeof TutorialSystem.getRulesContent === 'function' },
+                { name: 'getTipsContent', test: () => typeof TutorialSystem.getTipsContent === 'function' },
+                { name: 'getHandTypeReferenceContent', test: () => typeof TutorialSystem.getHandTypeReferenceContent === 'function' },
+                { name: 'showRules', test: () => typeof TutorialSystem.showRules === 'function' },
+                { name: 'hideRules', test: () => typeof TutorialSystem.hideRules === 'function' },
+                { name: 'startTutorial', test: () => typeof TutorialSystem.startTutorial === 'function' },
+                { name: 'showHandReference', test: () => typeof TutorialSystem.showHandReference === 'function' },
+                { name: 'addButtonTooltips', test: () => typeof TutorialSystem.addButtonTooltips === 'function' }
+            ];
+            
+            let passed = 0;
+            let failed = 0;
+            
+            tests.forEach(t => {
+                try {
+                    const result = t.test();
+                    if (result) {
+                        addLog('all-log', `✅ ${t.name}`, 'success');
+                        passed++;
+                    } else {
+                        addLog('all-log', `❌ ${t.name}`, 'error');
+                        failed++;
+                    }
+                } catch (error) {
+                    addLog('all-log', `❌ ${t.name}: ${error.message}`, 'error');
+                    failed++;
+                }
+            });
+            
+            addLog('all-log', `测试完成: ${passed} 通过, ${failed} 失败`, passed === tests.length ? 'success' : 'error');
+        }
+        
+        function clearAllLogs() {
+            ['tutorial-log', 'rules-log', 'reference-log', 'tooltip-log', 'all-log'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+        }
+        
+        window.onload = function() {
+            addLog('all-log', '测试页面加载完成', 'success');
+            addLog('all-log', 'TutorialSystem 版本: v1.0', 'info');
+        };
+    </script>
+</body>
+</html>

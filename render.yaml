@@ -1,0 +1,49 @@
+databases:
+  - name: zhajinhua-db
+    plan: free
+    databaseName: zhajinhua
+
+services:
+  - type: web
+    name: zhajinhua-game
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: zhajinhua-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: zhajinhua-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: zhajinhua-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: zhajinhua-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: zhajinhua-db
+          property: database
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRONGRID_API_KEY
+        value: ""
+      - key: USDT_TRC20_ADDRESS
+        value: "XKO63d755bc47b516de2d5a758B06a3EDD9233D6fd7"
+      - key: CHIP_RATE
+        value: "1000"
+      - key: MIN_RECHARGE
+        value: "10"
+      - key: MAX_RECHARGE
+        value: "10000"

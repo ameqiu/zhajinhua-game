@@ -1,0 +1,632 @@
+/**
+ * 炸金花 Pro 2.0 - 新手引导样式
+ */
+
+.tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.tutorial-overlay.hidden {
+    display: none;
+}
+
+.tutorial-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    pointer-events: auto;
+}
+
+.tutorial-highlight {
+    position: absolute;
+    border: 3px solid var(--accent-gold);
+    border-radius: 8px;
+    box-shadow: 0 0 20px var(--accent-gold), 0 0 40px var(--accent-gold);
+    background: rgba(255, 215, 0, 0.1);
+    display: none;
+    pointer-events: none;
+    animation: pulseHighlight 2s ease-in-out infinite;
+}
+
+@keyframes pulseHighlight {
+    0%, 100% { box-shadow: 0 0 20px var(--accent-gold), 0 0 40px var(--accent-gold); }
+    50% { box-shadow: 0 0 30px var(--accent-gold), 0 0 60px var(--accent-gold); }
+}
+
+.tutorial-target-highlight {
+    position: relative;
+    z-index: 10001;
+}
+
+.tutorial-tooltip {
+    position: absolute;
+    max-width: 450px;
+    min-width: 320px;
+    background: var(--bg-card);
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.3);
+    pointer-events: auto;
+    transform: none;
+    z-index: 10002;
+}
+
+.tutorial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tutorial-step-badge {
+    background: var(--accent-gold);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tutorial-skip-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.tutorial-skip-btn:hover {
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--accent-red);
+}
+
+.tutorial-title {
+    color: var(--accent-gold);
+    font-size: 22px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.tutorial-content {
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.tutorial-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tutorial-btn {
+    flex: 1;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tutorial-btn-prev {
+    background: transparent;
+    border: 2px solid var(--text-muted);
+    color: var(--text-secondary);
+}
+
+.tutorial-btn-prev:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.tutorial-btn-next {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+    border: none;
+    color: #000;
+}
+
+.tutorial-btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.rules-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.rules-modal.hidden {
+    display: none;
+}
+
+.rules-modal-content {
+    background: var(--bg-card);
+    border: 2px solid var(--accent-gold);
+    border-radius: 16px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.rules-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.rules-header h2 {
+    color: var(--accent-gold);
+    font-size: 24px;
+    margin: 0;
+}
+
+.rules-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 28px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.rules-close-btn:hover {
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--accent-red);
+}
+
+.rules-body {
+    padding: 20px;
+}
+
+.rules-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.rules-tab {
+    padding: 12px 24px;
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.rules-tab:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.rules-tab.active {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+    color: #000;
+    border-color: var(--accent-gold);
+}
+
+.rules-content {
+    max-height: calc(90vh - 180px);
+    overflow-y: auto;
+}
+
+.rules-tab-content {
+    display: none;
+}
+
+.rules-tab-content.active {
+    display: block;
+}
+
+.hand-type-section h3,
+.operations-section h3,
+.rules-section h3,
+.tips-section h3 {
+    color: var(--accent-gold);
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.hand-type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hand-type-item {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-gold);
+    transition: var(--transition);
+}
+
+.hand-type-item:hover {
+    background: var(--bg-hover);
+    transform: translateX(5px);
+}
+
+.hand-type-rank {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hand-type-info h4 {
+    color: var(--accent-cyan);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.hand-type-info p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.card-example {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+.special-rules-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 51, 102, 0.1);
+    border: 1px solid var(--accent-red);
+    border-radius: 10px;
+}
+
+.special-rules-box h4 {
+    color: var(--accent-red);
+    margin-bottom: 10px;
+}
+
+.special-rules-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.special-rules-box li {
+    color: var(--text-primary);
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.operation-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.operation-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.operation-item:hover {
+    background: var(--bg-hover);
+}
+
+.operation-icon {
+    font-size: 32px;
+    min-width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.operation-info h4 {
+    color: var(--accent-cyan);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.operation-info p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tips-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 10px;
+}
+
+.tips-box h4 {
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+}
+
+.tips-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-box li {
+    color: var(--text-primary);
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.rule-category {
+    margin-bottom: 25px;
+}
+
+.rule-category h4 {
+    color: var(--accent-cyan);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.rule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rule-list li,
+.rule-list li {
+    color: var(--text-primary);
+    padding: 8px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rule-list ol,
+.rule-list ul {
+    padding-left: 20px;
+}
+
+.tip-level {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.tip-level h4 {
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+.tip-level ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tip-level li {
+    color: var(--text-primary);
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.warning-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 149, 0, 0.1);
+    border: 1px solid var(--accent-orange);
+    border-radius: 10px;
+}
+
+.warning-box h4 {
+    color: var(--accent-orange);
+    margin-bottom: 10px;
+}
+
+.warning-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.warning-box li {
+    color: var(--text-primary);
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.hand-type-reference {
+    position: fixed;
+    background: var(--bg-card);
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    min-width: 200px;
+}
+
+.hand-type-reference.hidden {
+    display: none;
+}
+
+.hand-ref-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.hand-ref-header h4 {
+    color: var(--accent-gold);
+    font-size: 14px;
+    margin: 0;
+}
+
+.hand-ref-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.hand-ref-close:hover {
+    color: var(--accent-red);
+}
+
+.hand-ref-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hand-ref-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-gold);
+}
+
+.hand-ref-item.top-hand {
+    border-left-color: var(--accent-red);
+    background: rgba(255, 51, 102, 0.1);
+}
+
+.hand-ref-item.bottom-hand {
+    border-left-color: var(--text-muted);
+}
+
+.hand-ref-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.hand-ref-example {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.button-tooltip {
+    position: fixed;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: var(--text-primary);
+    font-size: 13px;
+    z-index: 9997;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.button-tooltip.hidden {
+    display: none;
+}
+
+.has-tooltip {
+    position: relative;
+}
+
+.btn-rules {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    color: var(--accent-gold);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-rules:hover {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+    color: #000;
+    transform: scale(1.05);
+}
+
+.btn-rules.small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.game-rules-btn-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

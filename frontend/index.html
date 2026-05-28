@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>炸金花 Pro 2.0 - 王者对决</title>
+    <link rel="stylesheet" href="css/style.css?v=20260526c">
+    <link rel="stylesheet" href="css/ui-enhance.css?v=2">
+    <link rel="stylesheet" href="css/loading.css?v=2">
+    <link rel="stylesheet" href="css/tutorial.css?v=2">
+    <link rel="stylesheet" href="css/visual-guide.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+     <script>
+         (function() {
+             var token = localStorage.getItem('token');
+             var userId = localStorage.getItem('userId');
+             var playerId = localStorage.getItem('playerId');
+             if (!token || !userId || !playerId) {
+                 localStorage.clear();
+                 window.location.replace('login.html');
+             }
+         })();
+     </script>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- 震动层 -->
+    <div id="shake-layer">
+        
+        <!-- 登录界面已移除 - 统一使用 login.html -->
+        
+        <!-- 游戏大厅 -->
+        <div id="lobby-screen" class="screen active">
+            <header class="lobby-header">
+<div class="header-left">
+                    <h2 class="lobby-title">游戏大厅</h2>
+                    <button class="btn-rules" onclick="TutorialSystem.showRules()">📖 游戏规则</button>
+                </div>
+                <div class="header-right">
+                     <div class="user-info" onclick="showProfile()">
+                         <span id="header-avatar" class="user-avatar">👤</span>
+                         <span id="current-username" class="username">玩家</span>
+                         <span class="user-chips">💰 <span id="user-chips">10000</span></span>
+                         <a href="recharge.html" class="btn-recharge">💎 充值</a>
+                         <a href="withdraw.html" class="btn-recharge btn-withdraw">💰 提现</a>
+                     </div>
+                    <button id="logout-btn" class="btn-secondary" onclick="localStorage.clear();window.location.replace('login.html')">退出</button>
+                </div>
+            </header>
+            
+            <div class="lobby-content">
+                <!-- 左侧：创建房间 -->
+                <div class="lobby-sidebar">
+                    <div class="panel create-room-panel">
+                        <h3 class="panel-title">🏰 创建房间</h3>
+                        <div class="form-group">
+                            <label>房间名称</label>
+                            <input type="text" id="room-name" placeholder="我的王者房间" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label>场次类型</label>
+                            <select id="room-type">
+                                <option value="beginner">🌱 新手场 (10-100)</option>
+                                <option value="normal">⭐ 普通场 (50-500)</option>
+                                <option value="advanced">💎 高手场 (200-2000)</option>
+                                <option value="vip">👑 VIP场 (1000-10000)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>人数上限</label>
+                            <select id="room-players">
+                                <option value="2">2人</option>
+                                <option value="3">3人</option>
+                                <option value="4">4人</option>
+                                <option value="5" selected>5人</option>
+                                <option value="6">6人</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="room-private">
+                                <span>私密房间</span>
+                            </label>
+                        </div>
+                        <div class="form-group" id="password-group" style="display:none;">
+                            <label>房间密码</label>
+                            <input type="password" id="room-password" placeholder="输入密码" maxlength="10">
+                        </div>
+                        <button id="create-room-btn" class="btn-primary btn-large">
+                            <span>⚔️ 创建战场</span>
+                        </button>
+                    </div>
+                    
+                    <div class="panel quick-join-panel">
+                        <h3 class="panel-title">⚡ 快速加入</h3>
+                        <div class="form-group">
+                            <label>房间ID</label>
+                            <input type="text" id="join-room-id" placeholder="输入房间号">
+                        </div>
+                        <div class="form-group" id="join-password-group" style="display:none;">
+                            <label>房间密码</label>
+                            <input type="password" id="join-room-password" placeholder="输入密码">
+                        </div>
+                        <button id="join-room-btn" class="btn-secondary btn-large">
+                            <span>🚀 立即加入</span>
+                        </button>
+                    </div>
+                    
+                    <div class="panel quick-match-panel">
+                        <h3 class="panel-title">🎯 快速匹配</h3>
+                        <div class="form-group">
+                            <label>选择场次</label>
+                            <select id="quick-match-type">
+                                <option value="">全部场次</option>
+                                <option value="beginner">🌱 新手场</option>
+                                <option value="normal">⭐ 普通场</option>
+                                <option value="advanced">💎 高手场</option>
+                                <option value="vip">👑 VIP场</option>
+                            </select>
+                        </div>
+                        <button id="quick-match-btn" class="btn-primary btn-large">
+                            <span id="quick-match-btn-text">⚡ 快速匹配</span>
+                        </button>
+                        <div id="quick-match-status" class="quick-match-status" style="display:none;">
+                            <div class="matching-animation">
+                                <div class="spinner"></div>
+                                <span id="quick-match-status-text">匹配中...</span>
+                            </div>
+                            <button id="cancel-quick-match-btn" class="btn-secondary">取消匹配</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧：房间列表 -->
+                <div class="lobby-main">
+                    <div class="panel room-list-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">📋 房间列表</h3>
+                            <button id="refresh-rooms" class="btn-icon">🔄</button>
+                        </div>
+                        <div id="room-list" class="room-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">🏠</div>
+                                <p>暂无房间，创建一个吧！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <!-- 游戏头部信息 -->
+            <header class="game-header">
+                <div class="header-left">
+                    <button id="leave-room-btn" class="btn-icon btn-danger">←</button>
+                    <div class="room-info">
+                        <h3 id="game-room-name">房间名称</h3>
+                        <span id="game-room-type" class="room-type">新手场</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="pot-display">
+                        <span class="pot-label">底池</span>
+                        <span id="pot-amount" class="pot-value">0</span>
+                        <span class="pot-icon">💰</span>
+                    </div>
+                    <div class="round-display">
+                        <span class="round-label">回合</span>
+                        <span id="round-count" class="round-value">0</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="current-bet">
+                        <span>单注: <span id="current-bet">10</span></span>
+                    </div>
+                    <button class="btn-rules small" onclick="TutorialSystem.showRules()">📖 规则</button>
+                </div>
+            </header>
+            
+            <!-- 游戏主区域 -->
+            <div class="game-table">
+                <!-- 牌桌背景 -->
+                <div class="table-surface">
+                    <div class="table-pattern"></div>
+                    <div class="table-ambient"></div>
+                </div>
+                
+                <!-- 座位区域 -->
+                <div class="seats-container">
+                    <!-- 座位0: 顶部 -->
+                    <div class="seat seat-top" data-seat="0">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">👤</div>
+                        <div class="player-info">
+                            <span class="player-name">等待加入</span>
+                            <span class="player-chips">--</span>
+                        </div>
+                        <div class="player-status"></div>
+                        <div class="player-cards"></div>
+                        <div class="player-bet"></div>
+                    </div>
+                    
+                    <!-- 座位1: 左上 -->
+                    <div class="seat seat-left-top" data-seat="1">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">👤</div>
+                        <div class="player-info">
+                            <span class="player-name">等待加入</span>
+                            <span class="player-chips">--</span>
+                        </div>
+                        <div class="player-status"></div>
+                        <div class="player-cards"></div>
+                        <div class="player-bet"></div>
+                    </div>
+                    
+                    <!-- 座位2: 左下 (自己) -->
+                    <div class="seat seat-left-bottom" data-seat="2">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">😎</div>
+                        <div class="player-info">
+                            <span class="player-name">我</span>
+                            <span class="player-chips" id="my-chips">10000</span>
+                        </div>
+                        <div class="player-status" id="my-status"></div>
+                        <div class="player-cards" id="my-cards"></div>
+                        <div class="player-bet" id="my-bet"></div>
+                        <div class="dealer-badge" id="my-dealer" style="display:none;">庄</div>
+                    </div>
+                    
+                    <!-- 座位3: 右下 -->
+                    <div class="seat seat-right-bottom" data-seat="3">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">👤</div>
+                        <div class="player-info">
+                            <span class="player-name">等待加入</span>
+                            <span class="player-chips">--</span>
+                        </div>
+                        <div class="player-status"></div>
+                        <div class="player-cards"></div>
+                        <div class="player-bet"></div>
+                    </div>
+                    
+                    <!-- 座位4: 右上 -->
+                    <div class="seat seat-right-top" data-seat="4">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">👤</div>
+                        <div class="player-info">
+                            <span class="player-name">等待加入</span>
+                            <span class="player-chips">--</span>
+                        </div>
+                        <div class="player-status"></div>
+                        <div class="player-cards"></div>
+                        <div class="player-bet"></div>
+                    </div>
+                    
+                    <!-- 座位5: 顶部右 (6人房) -->
+                    <div class="seat seat-top-right" data-seat="5">
+                        <div class="seat-bg"></div>
+                        <div class="player-avatar">👤</div>
+                        <div class="player-info">
+                            <span class="player-name">等待加入</span>
+                            <span class="player-chips">--</span>
+                        </div>
+                        <div class="player-status"></div>
+                        <div class="player-cards"></div>
+                        <div class="player-bet"></div>
+                    </div>
+                </div>
+                
+                <!-- 倒计时 -->
+                <div id="countdown" class="countdown hidden">
+                    <span class="countdown-number">30</span>
+                </div>
+                
+                <!-- 回合指示器 - 已隐藏 -->
+                <!-- <div id="turn-indicator" class="turn-indicator hidden">
+                    <span class="turn-text">当前回合</span>
+                </div> -->
+            </div>
+            
+            <!-- 等待区域（游戏开始前） -->
+            <div id="waiting-area" class="waiting-area">
+                <div class="players-status-bar">
+                    <h4>玩家准备状态</h4>
+                    <div id="players-status-list" class="status-list"></div>
+                </div>
+                <div class="waiting-actions">
+                    <button id="ready-btn" class="btn-primary btn-large">
+                        <span>✅ 准备</span>
+                    </button>
+                    <button id="start-game-btn" class="btn-success btn-large" style="display:none;">
+                        <span>🎮 开始游戏</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 游戏操作区 -->
+            <div id="game-controls" class="game-controls hidden">
+                <!-- 手牌信息 - 已隐藏 -->
+                <!-- <div class="hand-info" id="hand-info" style="display:none;">
+                    <span class="hand-type" id="hand-type"></span>
+                    <button class="btn-rules small" onclick="TutorialSystem.showHandReference()" title="查看牌型对照表">🎴 牌型</button>
+                </div> -->
+                
+                <!-- 操作按钮 -->
+                <div class="action-buttons">
+                    <button id="btn-fold" class="btn-action btn-danger">
+                        <span class="action-icon">🏳️</span>
+                        <span class="action-text">弃牌</span>
+                    </button>
+                    <button id="btn-look" class="btn-action btn-info">
+                        <span class="action-icon">👁️</span>
+                        <span class="action-text">看牌</span>
+                    </button>
+                    <button id="btn-call" class="btn-action btn-primary">
+                        <span class="action-icon">💵</span>
+                        <span class="action-text">跟注</span>
+                        <span class="action-amount" id="call-amount"></span>
+                    </button>
+                    <button id="btn-raise" class="btn-action btn-warning">
+                        <span class="action-icon">📈</span>
+                        <span class="action-text">加注</span>
+                    </button>
+                    <button id="btn-compare" class="btn-action btn-secondary">
+                        <span class="action-icon">⚔️</span>
+                        <span class="action-text">比牌</span>
+                    </button>
+                </div>
+                
+                <!-- 加注选择器 -->
+                <div id="raise-selector" class="raise-selector hidden">
+                    <div class="raise-options">
+                        <button class="raise-option" data-multiplier="2">2倍</button>
+                        <button class="raise-option" data-multiplier="5">5倍</button>
+                        <button class="raise-option" data-multiplier="10">10倍</button>
+                        <button class="raise-option" data-multiplier="20">20倍</button>
+                    </div>
+                    <button id="cancel-raise" class="btn-secondary">取消</button>
+                </div>
+                
+                <!-- 比牌选择器 -->
+                <div id="compare-selector" class="compare-selector hidden">
+                    <h4>选择比牌对象</h4>
+                    <div id="compare-targets" class="compare-targets"></div>
+                    <button id="cancel-compare" class="btn-secondary">取消</button>
+                </div>
+            </div>
+            
+            <!-- 聊天区域 -->
+            <div class="chat-panel">
+                <div id="chat-messages" class="chat-messages"></div>
+                <div class="chat-input-area">
+                    <div class="emoji-btn" id="emoji-btn">😀</div>
+                    <input type="text" id="chat-input" placeholder="发送消息..." maxlength="100">
+                    <button id="send-chat" class="btn-icon">📤</button>
+                </div>
+                <div id="emoji-panel" class="emoji-panel hidden">
+                    <span class="emoji" data-emoji="🔥">🔥</span>
+                    <span class="emoji" data-emoji="😂">😂</span>
+                    <span class="emoji" data-emoji="😎">😎</span>
+                    <span class="emoji" data-emoji="😱">😱</span>
+                    <span class="emoji" data-emoji="🤬">🤬</span>
+                    <span class="emoji" data-emoji="😭">😭</span>
+                    <span class="emoji" data-emoji="👏">👏</span>
+                    <span class="emoji" data-emoji="🎉">🎉</span>
+                </div>
+            </div>
+            
+            <!-- 游戏日志 -->
+            <div id="game-log" class="game-log"></div>
+        </div>
+        
+        <!-- 游戏结束弹窗 -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content game-over-content">
+                <div class="winner-display">
+                    <div class="winner-crown">👑</div>
+                    <h2 class="winner-title">胜利者</h2>
+                    <div id="winner-name" class="winner-name">玩家名称</div>
+                    <div id="winner-hand" class="winner-hand">豹子 AAA</div>
+                    <div class="winner-pot">
+                        <span>赢得底池:</span>
+                        <span id="winner-amount" class="pot-amount">10000</span>
+                    </div>
+                </div>
+                <div class="game-over-actions">
+                    <button id="continue-btn" class="btn-primary btn-large">继续游戏</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast通知 -->
+        <div id="toast-container" class="toast-container"></div>
+        
+    </div><!-- /shake-layer -->
+    
+    <!-- 音效开关 -->
+    <div class="sound-toggle" id="sound-toggle">
+        <span class="sound-icon">🔊</span>
+    </div>
+    
+     <!-- 个人信息弹窗 -->
+     <div id="profile-modal" class="modal hidden">
+         <div class="modal-content profile-modal-content">
+             <!-- 顶部玩家卡片 -->
+             <div class="profile-card">
+                 <div class="profile-card-bg"></div>
+                 <div class="profile-card-content">
+                     <div class="profile-avatar-area">
+                         <div id="profile-avatar-display" class="profile-avatar-circle">👤</div>
+                         <button id="profile-change-avatar-btn" class="profile-avatar-edit-btn">换头像</button>
+                     </div>
+                     <div class="profile-card-info">
+                         <h3 id="profile-display-name">--</h3>
+                         <p class="profile-id-line">ID: <span id="profile-playerid">--</span></p>
+                         <div class="profile-card-stats">
+                             <div class="profile-card-stat">
+                                 <span class="pcs-value" id="profile-chips">--</span>
+                                 <span class="pcs-label">筹码</span>
+                             </div>
+                             <div class="profile-card-stat">
+                                 <span class="pcs-value" id="profile-card-winrate">--</span>
+                                 <span class="pcs-label">胜率</span>
+                             </div>
+                             <div class="profile-card-stat">
+                                 <span class="pcs-value" id="profile-card-friends">0</span>
+                                 <span class="pcs-label">好友</span>
+                             </div>
+                         </div>
+                     </div>
+                     <button id="profile-close-btn" class="modal-close profile-close-btn">&times;</button>
+                 </div>
+             </div>
+
+             <!-- 选项卡导航 -->
+             <div class="profile-tabs">
+                 <button class="profile-tab active" data-tab="profile-tab-info">资料</button>
+                 <button class="profile-tab" data-tab="profile-tab-friends">好友</button>
+                 <button class="profile-tab" data-tab="profile-tab-stats">战绩</button>
+                 <button class="profile-tab" data-tab="profile-tab-settings">设置</button>
+             </div>
+
+             <div class="modal-body profile-tab-body">
+                 <!-- 头像选择面板（浮层） -->
+                 <div id="avatar-select-panel" class="profile-avatar-panel hidden">
+                     <h4>选择头像</h4>
+                     <div class="avatar-grid" id="avatar-grid"></div>
+                 </div>
+
+                 <!-- 选项卡：资料 -->
+                 <div id="profile-tab-info" class="profile-tab-panel active">
+                     <div class="profile-section">
+                         <h4>基本信息</h4>
+                         <div class="profile-field">
+                             <label>用户名</label>
+                             <span id="profile-username">--</span>
+                         </div>
+                         <div class="profile-field">
+                             <label>昵称</label>
+                             <input type="text" id="profile-nickname" class="profile-input" placeholder="设置昵称" maxlength="32">
+                             <small id="profile-nickname-hint" style="color: #aaa; font-size: 12px; margin-left:8px;">每月限改一次</small>
+                         </div>
+                         <div class="profile-field">
+                             <label>邮箱</label>
+                             <input type="email" id="profile-email" class="profile-input" placeholder="绑定邮箱">
+                         </div>
+                         <div class="profile-field">
+                             <label>手机号</label>
+                             <input type="tel" id="profile-phone" class="profile-input" placeholder="绑定手机号">
+                         </div>
+                         <button id="profile-save-btn" class="btn-primary profile-btn">保存修改</button>
+                     </div>
+                 </div>
+
+                <!-- 选项卡：好友 -->
+                <div id="profile-tab-friends" class="profile-tab-panel">
+                    <div class="profile-section">
+                        <div class="friends-toolbar">
+                            <h4>好友列表</h4>
+                            <span id="friends-count" class="friends-count">0 位好友</span>
+                        </div>
+                        <div class="friends-search">
+                            <span class="friends-search-icon">&#128269;</span>
+                            <input type="text" id="friends-search-input" class="friends-search-input" placeholder="搜索好友...">
+                        </div>
+                        <div id="profile-friends-list" class="profile-friends-list">
+                            <div class="friends-empty">
+                                <div class="friends-empty-icon">&#128101;</div>
+                                <div>暂无好友</div>
+                                <div class="friends-empty-hint">游戏中点击其他玩家头像可添加好友</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- 选项卡：战绩 -->
+                 <div id="profile-tab-stats" class="profile-tab-panel">
+                     <div class="profile-section">
+                         <h4>战绩统计</h4>
+                         <div class="stats-grid">
+                             <div class="stat-item">
+                                 <span class="stat-label">总局数</span>
+                                 <span id="stats-total" class="stat-value">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">胜局</span>
+                                 <span id="stats-wins" class="stat-value stat-win">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">负局</span>
+                                 <span id="stats-loses" class="stat-value stat-lose">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">胜率</span>
+                                 <span id="stats-winrate" class="stat-value">0%</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">总盈亏</span>
+                                 <span id="stats-profit" class="stat-value">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">最大盈利</span>
+                                 <span id="stats-maxwin" class="stat-value stat-win">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">最大亏损</span>
+                                 <span id="stats-maxlose" class="stat-value stat-lose">0</span>
+                             </div>
+                             <div class="stat-item">
+                                 <span class="stat-label">最高连胜</span>
+                                 <span id="stats-streak" class="stat-value stat-win">0</span>
+                             </div>
+                         </div>
+                         <button id="refresh-stats-btn" class="btn-secondary profile-btn">刷新战绩</button>
+                     </div>
+                     <div class="profile-section">
+                         <div class="section-header">
+                             <h4>历史对局</h4>
+                             <button id="toggle-history-btn" class="btn-toggle">展开</button>
+                         </div>
+                         <div id="game-history-container" class="game-history-container hidden">
+                             <div id="game-history-list" class="game-history-list">
+                                 <div class="history-empty">暂无对局记录</div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- 选项卡：设置 -->
+                 <div id="profile-tab-settings" class="profile-tab-panel">
+                     <div class="profile-section">
+                         <h4>修改密码</h4>
+                         <div class="profile-field">
+                             <label>旧密码</label>
+                             <input type="password" id="profile-old-pwd" class="profile-input" placeholder="输入旧密码">
+                         </div>
+                         <div class="profile-field">
+                             <label>新密码</label>
+                             <input type="password" id="profile-new-pwd" class="profile-input" placeholder="输入新密码(至少6位)">
+                         </div>
+                         <div class="profile-field">
+                             <label>确认密码</label>
+                             <input type="password" id="profile-confirm-pwd" class="profile-input" placeholder="再次输入新密码">
+                         </div>
+                         <button id="profile-change-pwd-btn" class="btn-primary profile-btn">修改密码</button>
+                     </div>
+                     <div class="profile-section profile-logout-section">
+                         <button id="profile-logout-btn" class="btn-secondary profile-logout-btn">返回大厅</button>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+     
+    <!-- 玩家信息弹窗（点击其他玩家头像） -->
+    <div id="player-info-modal" class="modal hidden">
+        <div class="pi-card">
+            <button class="pi-close" onclick="document.getElementById('player-info-modal').classList.add('hidden')">&times;</button>
+            <div class="pi-header">
+                <div class="pi-header-glow"></div>
+                <div class="pi-avatar-ring">
+                    <div id="pi-avatar" class="pi-avatar">👤</div>
+                </div>
+                <h3 id="pi-name" class="pi-name">玩家</h3>
+                <div class="pi-online-dot"></div>
+            </div>
+            <div class="pi-stats">
+                <div class="pi-stat">
+                    <span class="pi-stat-value" id="pi-total">0</span>
+                    <span class="pi-stat-label">总局数</span>
+                </div>
+                <div class="pi-stat-divider"></div>
+                <div class="pi-stat">
+                    <span class="pi-stat-value pi-stat-wins" id="pi-wins">0</span>
+                    <span class="pi-stat-label">胜场</span>
+                </div>
+                <div class="pi-stat-divider"></div>
+                <div class="pi-stat">
+                    <span class="pi-stat-value pi-stat-rate" id="pi-winrate">0%</span>
+                    <span class="pi-stat-label">胜率</span>
+                </div>
+            </div>
+            <div class="pi-actions">
+                <button id="pi-add-friend-btn" class="pi-btn pi-btn-add">
+                    <span class="pi-btn-icon">+</span>
+                    <span>添加好友</span>
+                </button>
+                <button id="pi-remove-friend-btn" class="pi-btn pi-btn-remove">
+                    <span class="pi-btn-icon">&times;</span>
+                    <span>删除好友</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 私聊窗口 -->
+    <div id="private-chat-modal" class="hidden">
+        <div class="pc-window">
+            <div class="pc-header">
+                <div class="pc-header-left">
+                    <div class="pc-header-avatar" id="pc-avatar">👤</div>
+                    <div>
+                        <div class="pc-header-name" id="pc-name">聊天</div>
+                        <div class="pc-header-status">在线</div>
+                    </div>
+                </div>
+                <div class="pc-header-actions">
+                    <button class="pc-header-btn" id="pc-minimize-btn" title="最小化">─</button>
+                    <button class="pc-header-btn pc-header-close" onclick="document.getElementById('private-chat-modal').classList.add('hidden')">&times;</button>
+                </div>
+            </div>
+            <div id="pc-messages" class="pc-messages"></div>
+            <div class="pc-input-area">
+                <input type="text" id="pc-input" placeholder="输入消息..." maxlength="200">
+                <button id="pc-send-btn" class="pc-send-btn">发送</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 私聊消息通知容器（右下角） -->
+    <div id="pm-notif-container"></div>
+
+    <!-- 脚本 - 添加版本号强制刷新缓存 -->
+     <script src="js/effects.js?v=5"></script>
+     <script src="js/websocket.js?v=5"></script>
+     <script src="js/loading.js?v=3"></script>
+     <script src="js/ui-enhance.js?v=3"></script>
+     <script src="js/ui-enhance-complete.js?v=3"></script>
+     <script src="js/tutorial.js?v=3"></script>
+     <script src="js/visual-guide.js?v=3"></script>
+     <script src="js/game.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+*.err
+mysql-data/
+data/
+query/
+.DS_Store

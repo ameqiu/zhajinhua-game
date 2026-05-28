@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花 Pro 2.0 - USDT提现</title>
+    <script>
+        (function() {
+            var token = localStorage.getItem('token');
+            var userId = localStorage.getItem('userId');
+            var playerId = localStorage.getItem('playerId');
+            if (!token || !userId || !playerId) {
+                localStorage.clear();
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/recharge.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="recharge-page">
+    <div class="recharge-container">
+        <!-- 头部 -->
+        <header class="recharge-header">
+            <a href="index.html" class="btn-back">← 返回游戏</a>
+            <h1>💎 USDT提现</h1>
+            <div class="user-chips">
+                <span>当前筹码:</span>
+                <strong id="current-chips">0</strong>
+            </div>
+        </header>
+        
+        <!-- 提现区域 -->
+        <div class="recharge-main">
+            <!-- 创建提现订单 -->
+            <div id="create-order-section" class="recharge-section">
+                <h2>创建提现订单</h2>
+                <div class="rate-info">
+                    <p>💱 兑换比例: <strong>1000 筹码 = 1 USDT</strong></p>
+                    <p class="fee-notice">⚠️ 提现手续费: <strong>5%</strong>（实际到账 = 提现金额 × 95%）</p>
+                </div>
+                
+                <div class="amount-input">
+                    <label>提现金额 (USDT)</label>
+                    <div class="input-group">
+                        <input type="number" id="withdraw-amount" placeholder="请输入金额" min="10" step="1">
+                        <span class="unit">USDT</span>
+                    </div>
+                    <p class="hint">最小提现 10 USDT，最大 10000 USDT</p>
+                </div>
+                
+                <div class="amount-input">
+                    <label>TRC20 收款地址</label>
+                    <div class="input-group">
+                        <input type="text" id="withdraw-address" placeholder="请输入TRC20收款地址">
+                    </div>
+                    <p class="hint">请确保地址为 TRC20 网络，否则将导致资产丢失</p>
+                </div>
+                
+                <div class="quick-amounts">
+                    <button class="quick-btn" data-amount="50">50 USDT</button>
+                    <button class="quick-btn" data-amount="100">100 USDT</button>
+                    <button class="quick-btn" data-amount="500">500 USDT</button>
+                    <button class="quick-btn" data-amount="1000">1000 USDT</button>
+                </div>
+                
+                <div class="expected-chips">
+                    <p>需扣除筹码: <strong id="expected-chips">0</strong> 筹码</p>
+                    <p id="fee-info" class="fee-info" style="display:none; color: #f0ad4e; font-size: 14px; margin-top: 8px;"></p>
+                </div>
+                
+                <button id="btn-create-order" class="btn-create btn-withdraw">提交提现申请</button>
+            </div>
+            
+            <!-- 提现记录 -->
+            <div class="recharge-section">
+                <h2>📋 提现记录</h2>
+                <div id="withdraw-list" class="recharge-list">
+                    <p class="empty">暂无提现记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast提示 -->
+    <div id="toast" class="toast hidden"></div>
+    
+    <script src="js/withdraw.js"></script>
+</body>
+</html>

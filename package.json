@@ -1,0 +1,16 @@
+{
+  "name": "zhajinhweb2.0.1",
+  "version": "1.0.0",
+  "description": "专业级炸金花游戏平台，支持用户注册、USDT TRC20充值、实时对战等功能。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.20.1"
+  }
+}

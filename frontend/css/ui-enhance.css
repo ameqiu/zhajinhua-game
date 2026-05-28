@@ -1,0 +1,850 @@
+/**
+ * 炸金花 Pro 2.0 - UI增强样式
+ * 提升玩家视觉体验和交互反馈
+ */
+
+/* ========== 渐变定义 ========== */
+:root {
+    --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+    --gradient-cyan: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    --gradient-green: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    --gradient-red: linear-gradient(135deg, #ff3366 0%, #cc2952 100%);
+}
+
+/* ========== 按钮交互增强 ========== */
+.btn-action {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-action::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+}
+
+.btn-action:hover::before {
+    left: 100%;
+}
+
+.btn-action:active {
+    transform: scale(0.95) !important;
+    transition: transform 0.05s !important;
+}
+
+.btn-action.clicked {
+    animation: btnClick 0.3s ease;
+}
+
+@keyframes btnClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.btn-action.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.btn-action.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========== 倒计时增强 ========== */
+.countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    animation: countdownEntry 0.5s ease;
+}
+
+@keyframes countdownEntry {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.countdown-number {
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--accent-red);
+    font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+    text-shadow: 
+        0 0 20px rgba(255, 51, 102, 0.8),
+        0 0 40px rgba(255, 51, 102, 0.6),
+        0 0 60px rgba(255, 51, 102, 0.4);
+    animation: countdownPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: scale(1.05); 
+        opacity: 0.9; 
+    }
+}
+
+.countdown.warning .countdown-number {
+    color: #ff6600;
+    text-shadow: 
+        0 0 20px rgba(255, 102, 0, 0.8),
+        0 0 40px rgba(255, 102, 0, 0.6);
+    animation: countdownPulse 0.5s ease-in-out infinite;
+}
+
+.countdown.danger .countdown-number {
+    color: var(--accent-red);
+    text-shadow: 
+        0 0 30px rgba(255, 51, 102, 1),
+        0 0 60px rgba(255, 51, 102, 0.8);
+    animation: countdownPulse 0.3s ease-in-out infinite;
+}
+
+.countdown-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border: 6px solid rgba(255, 51, 102, 0.2);
+    border-top-color: var(--accent-red);
+    border-radius: 50%;
+    animation: countdownRing 2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes countdownRing {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ========== 筹码动画 ========== */
+.player-chips {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.player-chips.chips-increase {
+    animation: chipsIncrease 0.6s ease;
+    color: var(--accent-green) !important;
+}
+
+.player-chips.chips-decrease {
+    animation: chipsDecrease 0.6s ease;
+    color: var(--accent-red) !important;
+}
+
+@keyframes chipsIncrease {
+    0% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.4); 
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+    }
+    100% { 
+        transform: scale(1); 
+    }
+}
+
+@keyframes chipsDecrease {
+    0% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(0.7); 
+        text-shadow: 0 0 20px rgba(255, 51, 102, 0.8);
+    }
+    100% { 
+        transform: scale(1); 
+    }
+}
+
+.chips-change-indicator {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    animation: chipsFloat 1.2s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+.chips-change-indicator.increase {
+    color: var(--accent-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.chips-change-indicator.decrease {
+    color: var(--accent-red);
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+}
+
+@keyframes chipsFloat {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-40px);
+    }
+}
+
+.pot-value {
+    transition: all 0.3s ease;
+}
+
+.pot-value.updating {
+    animation: potUpdate 0.6s ease;
+}
+
+@keyframes potUpdate {
+    0%, 100% { 
+        transform: scale(1); 
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    50% { 
+        transform: scale(1.25); 
+        text-shadow: 0 0 35px rgba(255, 215, 0, 0.9);
+    }
+}
+
+/* ========== 扑克牌增强 ========== */
+.card {
+    width: 70px;
+    height: 98px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3) 100%);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+.card.red { 
+    color: #e74c3c;
+    text-shadow: 0 1px 3px rgba(231, 76, 60, 0.3);
+}
+
+.card.black { 
+    color: #2c3e50;
+    text-shadow: 0 1px 3px rgba(44, 62, 80, 0.2);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #c0392b 0%, #8e44ad 100%);
+    border: 3px solid #fff;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.card-back::after {
+    content: '🎴';
+    font-size: 36px;
+    animation: cardBackPulse 2s ease-in-out infinite;
+}
+
+@keyframes cardBackPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.card.flipping {
+    animation: cardFlip 0.6s ease;
+}
+
+@keyframes cardFlip {
+    0% { 
+        transform: rotateY(0deg) scale(1);
+    }
+    50% { 
+        transform: rotateY(90deg) scale(1.1);
+    }
+    100% { 
+        transform: rotateY(0deg) scale(1);
+    }
+}
+
+.card.dealing {
+    animation: cardDeal 0.5s ease-out;
+}
+
+@keyframes cardDeal {
+    from {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hand-type-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--gradient-cyan);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    animation: handTypeShow 0.5s ease;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes handTypeShow {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========== Toast提示增强 ========== */
+.toast {
+    padding: 16px 28px;
+    border-radius: 14px;
+    animation: toastIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.toast::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    animation: toastProgress 3s linear;
+}
+
+@keyframes toastProgress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes toastIn {
+    from {
+        transform: translateY(-20px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.toast.success {
+    background: var(--gradient-green);
+    color: #000;
+    border-left: 4px solid #00cc6a;
+}
+
+.toast.error {
+    background: var(--gradient-red);
+    color: #fff;
+    border-left: 4px solid #cc2952;
+}
+
+.toast.warning {
+    background: linear-gradient(135deg, #ff9500 0%, #cc7700 100%);
+    color: #000;
+    border-left: 4px solid #cc7700;
+}
+
+.toast.info {
+    background: var(--gradient-cyan);
+    color: #000;
+    border-left: 4px solid #0099cc;
+}
+
+/* ========== 底池显示增强 ========== */
+.pot-display {
+    position: relative;
+    overflow: hidden;
+}
+
+.pot-display::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    animation: potGlow 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes potGlow {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+}
+
+/* ========== 玩家座位增强 ========== */
+.seat {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.seat.current-turn .seat-bg {
+    border-color: var(--accent-cyan);
+    box-shadow: 
+        0 0 35px rgba(0, 212, 255, 0.6),
+        inset 0 0 30px rgba(0, 212, 255, 0.2);
+    animation: turnPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes turnPulse {
+    0%, 100% { 
+        box-shadow: 
+            0 0 35px rgba(0, 212, 255, 0.6),
+            inset 0 0 30px rgba(0, 212, 255, 0.2);
+    }
+    50% { 
+        box-shadow: 
+            0 0 50px rgba(0, 212, 255, 0.9),
+            inset 0 0 40px rgba(0, 212, 255, 0.4);
+    }
+}
+
+/* ========== 游戏控制区增强 ========== */
+.game-controls {
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(255, 215, 0, 0.1);
+}
+
+/* ========== 房间卡片增强 ========== */
+.room-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 215, 0, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.room-card:hover::before {
+    opacity: 1;
+}
+
+.room-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+.room-type-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.online-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.online-count.updating {
+    animation: onlineUpdate 0.5s ease;
+}
+
+@keyframes onlineUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); color: var(--accent-cyan); }
+    100% { transform: scale(1); }
+}
+
+#online-players {
+    font-weight: 700;
+    color: var(--accent-cyan);
+    transition: all 0.3s;
+}
+
+.user-info {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-info:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.user-chips {
+    position: relative;
+}
+
+.user-chips::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: width 0.3s;
+}
+
+.user-chips:hover::after {
+    width: 100%;
+}
+
+.btn-recharge {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-recharge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-recharge:hover::before {
+    left: 100%;
+}
+
+.room-type-badge.beginner {
+    background: var(--gradient-green);
+    color: #000;
+}
+
+.room-type-badge.normal {
+    background: var(--gradient-cyan);
+    color: #000;
+}
+
+.room-type-badge.advanced {
+    background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+    color: #fff;
+}
+
+.room-type-badge.vip {
+    background: var(--gradient-gold);
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* ========== 响应式适配 ========== */
+@media (max-width: 1400px) {
+    .countdown-number {
+        font-size: 100px;
+    }
+    
+    .card {
+        width: 65px;
+        height: 91px;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .countdown-number {
+        font-size: 80px;
+    }
+    
+    .countdown-ring {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 55px;
+        height: 77px;
+        font-size: 20px;
+    }
+    
+    .countdown-number {
+        font-size: 70px;
+    }
+    
+    .countdown-ring {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .chips-change-indicator {
+        font-size: 14px;
+        top: -30px;
+    }
+    
+    .lobby-content {
+        flex-direction: column;
+    }
+    
+    .lobby-sidebar {
+        width: 100%;
+        max-height: none;
+    }
+    
+    .game-controls .action-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .btn-action {
+        min-width: 80px;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .seat {
+        transform: scale(0.85);
+    }
+    
+    .chat-panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 40vh;
+        border-radius: 20px 20px 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 48px;
+        height: 67px;
+        font-size: 18px;
+    }
+    
+    .countdown-number {
+        font-size: 60px;
+    }
+    
+    .countdown-ring {
+        width: 100px;
+        height: 100px;
+        border-width: 4px;
+    }
+    
+    .lobby-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .header-left, .header-right {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .user-info {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+    
+    .panel {
+        padding: 15px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .btn-primary,
+    .btn-secondary,
+    .btn-action {
+        padding: 12px 20px;
+        font-size: 14px;
+        min-height: 44px;
+    }
+    
+    .seat {
+        transform: scale(0.75);
+    }
+    
+    .player-name {
+        font-size: 12px;
+    }
+    
+    .player-chips {
+        font-size: 12px;
+    }
+    
+    .pot-value {
+        font-size: 24px;
+    }
+    
+    .hand-type-badge {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        width: 42px;
+        height: 59px;
+        font-size: 16px;
+    }
+    
+    .countdown-number {
+        font-size: 50px;
+    }
+    
+    .seat {
+        transform: scale(0.7);
+    }
+}
+
+@media (pointer: coarse) {
+    .btn-action,
+    .btn-primary,
+    .btn-secondary,
+    .room-card {
+        min-height: 44px;
+    }
+    
+    .toggle-password {
+        padding: 8px;
+    }
+    
+    .checkbox-label {
+        padding: 8px;
+    }
+    
+    .form-group input {
+        min-height: 44px;
+    }
+    
+    .emoji-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (hover: none) {
+    .btn-action:hover,
+    .room-card:hover,
+    .user-info:hover {
+        transform: none;
+    }
+    
+    .btn-action:active {
+        transform: scale(0.95);
+    }
+    
+    .room-card:active {
+        transform: scale(0.98);
+    }
+}
+
+@supports (padding: max(0px)) {
+    .lobby-header {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+    }
+    
+    .game-controls {
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+}

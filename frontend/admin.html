@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花 Pro 2.0 - 管理员登录</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>🎴 炸金花 Pro 2.0</h1>
+                <p>管理后台登录</p>
+            </div>
+
+            <div id="admin-login-form" class="auth-form">
+                <h2>管理员登录</h2>
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="admin-username" placeholder="请输入管理员用户名" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="admin-password" placeholder="请输入管理员密码" minlength="6">
+                </div>
+                <button id="btn-admin-login" class="btn-auth">登录</button>
+                <p class="auth-switch"><a href="login.html">返回用户登录</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+    let ws = null;
+    let reconnectAttempts = 0;
+    const MAX_RECONNECT_ATTEMPTS = 5;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initWebSocket();
+        bindEvents();
+    });
+
+    function initWebSocket() {
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${window.location.host}`;
+
+        ws = new WebSocket(wsUrl);
+
+        ws.onopen = () => {
+            console.log('[Admin Auth] WebSocket连接成功');
+            reconnectAttempts = 0;
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            handleMessage(data);
+        };
+
+        ws.onclose = () => {
+            console.log('[Admin Auth] WebSocket连接关闭');
+            attemptReconnect();
+        };
+
+        ws.onerror = (err) => {
+            console.error('[Admin Auth] WebSocket错误:', err);
+        };
+    }
+
+    function attemptReconnect() {
+        if (reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
+            reconnectAttempts++;
+            setTimeout(() => {
+                console.log(`[Admin Auth] 尝试重连 (${reconnectAttempts}/${MAX_RECONNECT_ATTEMPTS})`);
+                initWebSocket();
+            }, 3000);
+        }
+    }
+
+    function bindEvents() {
+        document.getElementById('btn-admin-login').addEventListener('click', handleAdminLogin);
+        document.getElementById('admin-password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleAdminLogin();
+        });
+    }
+
+    function handleAdminLogin() {
+        const username = document.getElementById('admin-username').value.trim();
+        const password = document.getElementById('admin-password').value;
+
+        if (!username || !password) {
+            showToast('请输入用户名和密码', 'error');
+            return;
+        }
+
+        if (password.length < 6) {
+            showToast('密码长度至少6位', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('btn-admin-login');
+        btn.disabled = true;
+        btn.textContent = '登录中...';
+
+        send({
+            type: 'admin_login',
+            username: username,
+            password: password
+        });
+    }
+
+    function handleMessage(data) {
+        console.log('[Admin Auth] 收到消息:', data.type);
+
+        switch (data.type) {
+            case 'admin_login_success':
+                if (data.success) {
+                    localStorage.setItem('isAdmin', 'true');
+                    localStorage.setItem('adminToken', data.token || '');
+                    localStorage.setItem('adminUser', data.username || '');
+                    // 存储密码用于后台页面自动重连登录
+                    const password = document.getElementById('admin-password').value;
+                    if (password) {
+                        localStorage.setItem('adminPassword', password);
+                    }
+
+                    showToast('登录成功！', 'success');
+
+                    const btn = document.getElementById('btn-admin-login');
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        if (ws) { ws.close(); ws = null; }
+                        window.location.href = 'admin-dashboard.html';
+                    }, 500);
+                } else {
+                    document.getElementById('btn-admin-login').disabled = false;
+                    document.getElementById('btn-admin-login').textContent = '登录';
+                    showToast(data.message || '登录失败', 'error');
+                }
+                break;
+
+            case 'admin_login_failed':
+                document.getElementById('btn-admin-login').disabled = false;
+                document.getElementById('btn-admin-login').textContent = '登录';
+                showToast(data.message || '登录失败', 'error');
+                break;
+
+            case 'error':
+                document.getElementById('btn-admin-login').disabled = false;
+                document.getElementById('btn-admin-login').textContent = '登录';
+                showToast(data.message || '登录失败', 'error');
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    function send(data) {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify(data));
+        } else {
+            showToast('网络连接失败，请刷新页面重试', 'error');
+        }
+    }
+
+    function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = `toast ${type}`;
+
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    }
+    </script>
+</body>
+</html>
